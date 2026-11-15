@@ -69,10 +69,25 @@ The latest in-game evidence applies to the installed experimental loader.
 
 ### Publication
 
-The user authorized publication and closure of both update alerts. The baseline,
-README, website source, and v1.0.4 release note are updated. Live publication,
-CI/Pages verification, Nexus readback, and monitor closure/check are in progress.
-No version bump or replacement release downloads are needed or being published.
+The baseline, README, website, and v1.0.4 release note were published in
+`0c8d70b4089230a17333bda48ce0024a42afe7fd` with the user's authorization.
+[CI](https://github.com/jmroon/queens-domain-graphics/actions/runs/43666726884)
+and [Pages](https://github.com/jmroon/queens-domain-graphics/actions/runs/43666726898)
+passed. The deployed page's HTML contains the updated build/date; rendered-page
+and browser-console verification could not be completed because browser control
+became unavailable. The live GitHub release body matches the source note, and
+all three published asset IDs, digests, and update timestamps remain unchanged.
+
+Both private monitor alerts were closed with links to the committed evidence:
+26663759 as validated, and 26612669 as superseded without a separate retest.
+The manual monitor run passed with public and tested builds both at 26663759.
+
+**Pending: Nexus compatibility paragraph.** The replacement was entered and
+checked in the editor, preserving unrelated description text, but saving and
+public readback were not confirmed. Browser requests timed out after an
+interruption, and the recovery tool stopped because it could not verify the
+current browser URL. Resume at the existing editor and verify save/public text.
+No version bump or replacement release downloads were made.
 
 ## Release 1.0.4: package-specific installation notes, 2026-11-06
 
