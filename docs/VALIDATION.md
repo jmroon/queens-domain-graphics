@@ -1,5 +1,79 @@
 # Validation record
 
+## Steam build 26663759: compatibility confirmed, 2026-11-14
+
+The installed Steam manifest reports **26663759**, following the earlier alert
+for **26612669**. This investigation validates the latest installed build only;
+26612669 was not separately retested. Following the automated checks and the
+user-reported DX11/DX12 gameplay results, the tested baseline is now 26663759.
+
+### Changelog review and menu impact
+
+The official Steam announcements were retrieved through Steam's news API:
+
+- [1.01.06](https://steamstore-a.akamaihd.net/news/externalpost/steam_community_announcements/1849192144181885)
+  adds Bestiary/Challenges/Guide and compass/HUD bindings, fixes the framerate
+  limit option, and fixes screen effects accumulating over long sessions. It
+  also changes save recovery/backup behavior and fixes dialogue input issues.
+  These warrant checking native options, input, persistence, and screen effects.
+- [1.01.07](https://steamstore-a.akamaihd.net/news/externalpost/steam_community_announcements/1849458702682813)
+  fixes collision failures and a red rectangle on the title screen. Neither
+  announcement describes a Video options layout change. Build 26612669 has no
+  separate published notes in the [build history](https://steamdb.info/patchnotes/26612669/);
+  the 1.01.06 announcement is associated with the preceding same-day build 26611158.
+
+### Automated and installed-file evidence
+
+- All 14 original input hashes match the supported baseline, including both
+  Video_OptionsList files. The initial inspect command correctly reported a
+  differing Steam build with no changed input assets; it passes after advancing
+  the tested build.
+- Full source rebuild passes and both PAKs contain the same asset bytes as the
+  release. The menu builder preserves original Blueprint bytecode and existing
+  exports except the intended ScrollBox changes, and appends the same 18 exports.
+- Fresh extraction of the game instance, system save, option selector, base
+  control, toggle, and slider confirms the functions/properties used by the Lua
+  menu integration are present. This includes inherited SkipSavingOption and
+  the numbered Slider_99 property. This is a static interface check, not proof
+  that live UE4SS callbacks run successfully.
+- D3D11 hardware and WARP accept both complete pixel shaders. Original, Smooth,
+  and Smooth + bias match CPU references across all four LUTs, with 4096 samples
+  per LUT/mode/device.
+- Preset/menu regressions, all 51 behavior-parity transitions, seven package
+  tests, Ruff, and StyLua pass. Both rebuilt v1.0.4 ZIP checksums remain identical
+  to the published release checksums recorded below.
+- All eight installed mod payload files match release-files.json, accounting
+  for the active nested UE4SS Mods layout. The fresh November 14 launch log
+  identifies experimental UE4SS 3.0.1-1217-g4fb9b615 and shows native menu hooks
+  registering, player-ready settings applying, and F10 console setup. No
+  QDGraphics callback errors appear in the inspected launch log. The existing
+  startup warning about FObjectPtrProperty remains; this mod does not use it.
+
+No runtime or asset changes are indicated by these checks. The installed game,
+loader, preferences, and saves were not modified during this investigation.
+The dependency inspection and GPU/input reports remain local under `.build`.
+
+### Gameplay result and limitations
+
+The user reported testing both DX11 and DX12 and that everything still works,
+after being asked to check Original/Modern cycling, individual gradients/vignette,
+the native framerate limit, menu reopening, level/restart persistence, and new
+stutters. This is user-reported gameplay validation, not an independently
+observed result for every checklist item or measured performance data.
+
+Fresh-preference adoption, removal, controller navigation, damage/cutscenes,
+exhaustive palettes, title-screen/new-binding checks, and measured long-session
+performance were not separately confirmed. Stable UE4SS 3.0.1 was not swapped
+in and retested for this update; its previous validation remains recorded below.
+The latest in-game evidence applies to the installed experimental loader.
+
+### Publication
+
+The user authorized publication and closure of both update alerts. The baseline,
+README, website source, and v1.0.4 release note are updated. Live publication,
+CI/Pages verification, Nexus readback, and monitor closure/check are in progress.
+No version bump or replacement release downloads are needed or being published.
+
 ## Release 1.0.4: package-specific installation notes, 2026-11-06
 
 Each ZIP now includes a short INSTALL.txt tailored to its installation method.

@@ -63,7 +63,9 @@ qd_defaults
 
 ## Compatibility and removal
 
-I tested the mod with stable **UE4SS 3.0.1** and experimental **3.0.1-1217-g4fb9b615** on Steam build **26496428**, in **DX11 and DX12** (6 November 2026). Standalone continues to bundle stable 3.0.1. Later experimental builds need their own testing.
+I tested v1.0.4 on Steam build **26663759** with **DX11 and DX12** (14 November 2026). No mod update or reinstall is needed. [Validation details](docs/VALIDATION.md#steam-build-26663759-compatibility-confirmed-2026-11-14).
+
+The latest retest used experimental **UE4SS 3.0.1-1217-g4fb9b615**. Stable **3.0.1** was previously tested on build 26496428 and remains bundled with Standalone; it was not separately retested for this update. Later experimental builds need their own testing.
 
 Smooth gradients add shader work; the performance cost depends on resolution and hardware.
 
